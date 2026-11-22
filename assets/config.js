@@ -43,6 +43,39 @@ window.BAKERY = {
       img: 'images/original.webp'
     },
     {
+      id: 'maple-pecan',
+      name: 'Maple Pecan',
+      price: 4,
+      gourmet: true,
+      desc: 'Our original roll with maple cream cheese icing and toasted pecans.',
+      ingredients: 'Everything in the original, plus pecans and maple syrup',
+      allergens: 'Wheat, milk, eggs, tree nuts (pecans)',
+      img: 'images/maple-pecan.webp'
+    },
+    {
+      id: 'blueberry',
+      name: 'Blueberry',
+      price: 4,
+      gourmet: true,
+      desc: 'Our original roll swirled with a sweet blueberry filling and blueberry cream cheese icing.',
+      ingredients: 'Everything in the original, plus blueberries and cornstarch',
+      allergens: 'Wheat, milk, eggs',
+      img: 'images/blueberry.webp'
+    }
+  ],
+
+  // "Past & future flavors" section on the homepage.
+  pastAndFuture: [
+    { name: 'Salted Caramel Pumpkin', img: 'images/salted-caramel-pumpkin.webp' },
+    { name: 'Blueberry', img: 'images/blueberry.webp' },
+    { name: 'Tres Leches', img: 'images/tres-leches.webp' }
+  ],
+
+  // Saved flavors for later weeks. Not shown on the site.
+  // To bring one back, copy it into `flavors` (or `pastAndFuture`) above.
+  // Photos for all of these are kept in the images/ folder.
+  flavorLibrary: [
+    {
       id: 'banana-bread',
       name: 'Banana Bread',
       price: 4,
@@ -61,20 +94,7 @@ window.BAKERY = {
       ingredients: 'Everything in the original, plus molasses, ginger, cloves and nutmeg',
       allergens: 'Wheat, milk, eggs',
       img: 'images/gingerbread.webp'
-    }
-  ],
-
-  // "Past & future flavors" section on the homepage.
-  pastAndFuture: [
-    { name: 'Salted Caramel Pumpkin', img: 'images/salted-caramel-pumpkin.webp' },
-    { name: 'Blueberry', img: 'images/blueberry.webp' },
-    { name: 'Tres Leches', img: 'images/tres-leches.webp' }
-  ],
-
-  // Saved flavors for later weeks. Not shown on the site.
-  // To bring one back, copy it into `flavors` (or `pastAndFuture`) above.
-  // Photos for all of these are kept in the images/ folder.
-  flavorLibrary: [
+    },
     {
       id: 'mocha',
       name: 'Mocha',
