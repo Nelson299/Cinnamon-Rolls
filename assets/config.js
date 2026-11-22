@@ -23,10 +23,10 @@ window.BAKERY = {
   // off and the site points visitors to the pop up instead.
   // Set enabled to false to go back to normal Saturday deliveries.
   popUp: {
-    enabled: false,
+    enabled: true,
     place: 'Eco Chic',
-    date: 'Saturday, November 7',
-    time: '10 AM – 12 PM'
+    date: 'Friday, November 27',
+    time: '10 AM'
   },
 
   // This week's flavors. The first one should stay the Original.
