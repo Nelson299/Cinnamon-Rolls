@@ -67,7 +67,7 @@ window.BAKERY = {
   // "Past & future flavors" section on the homepage.
   pastAndFuture: [
     { name: 'Salted Caramel Pumpkin', img: 'images/salted-caramel-pumpkin.webp' },
-    { name: 'Blueberry', img: 'images/blueberry.webp' },
+    { name: 'Funfetti', img: 'images/funfetti.png' },
     { name: 'Tres Leches', img: 'images/tres-leches.webp' }
   ],
 
