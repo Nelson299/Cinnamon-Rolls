@@ -8,7 +8,7 @@
 
 var SITE_URL = 'https://nelson299.github.io/Cinnamon-Rolls/';
 var BAKERY = 'Bakes by El';
-var SCRIPT_VERSION = 'v4-cash'; // shown at the web app URL so you can check which version is live
+var SCRIPT_VERSION = 'v5-all-4'; // shown at the web app URL so you can check which version is live
 var VENMO = 'ellinelson1';
 var TEXT_NUMBER = '(701) 306-9643';
 var TZ = 'America/Chicago';
@@ -21,7 +21,7 @@ var DISCLAIMER = 'This product is made in a home kitchen that is not inspected b
   BAKERY + ' products are not certified, labeled, licensed, packaged, regulated, or inspected.';
 
 // Prices are checked here too, so nobody can change them in their browser.
-function priceFor_(id) { return id === 'original' ? 3 : 4; }
+function priceFor_(id) { return 4; } // every roll is $4
 
 function doPost(e) {
   var data;

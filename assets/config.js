@@ -30,12 +30,13 @@ window.BAKERY = {
   },
 
   // This week's flavors. The first one should stay the Original.
-  // price: 3 for the Original, 4 for gourmet flavors.
+  // price: every roll is $4. (If you change prices, priceFor_ in
+  // apps-script/Code.gs has to match, then redeploy the script.)
   flavors: [
     {
       id: 'original',
       name: 'Original Cinnamon Roll',
-      price: 3,
+      price: 4,
       gourmet: false,
       desc: 'Soft dough, brown-sugar cinnamon filling, cream cheese icing.',
       ingredients: 'Flour, butter, brown sugar, cinnamon, milk, eggs, powdered sugar, cream cheese, yeast, sugar, vanilla',
@@ -43,14 +44,14 @@ window.BAKERY = {
       img: 'images/original.webp'
     },
     {
-      id: 'maple-pecan',
-      name: 'Maple Pecan',
+      id: 'cookie-dough',
+      name: 'Chocolate Chip Cookie Dough',
       price: 4,
       gourmet: true,
-      desc: 'Our original roll with maple cream cheese icing and toasted pecans.',
-      ingredients: 'Everything in the original, plus pecans and maple syrup',
-      allergens: 'Wheat, milk, eggs, tree nuts (pecans)',
-      img: 'images/maple-pecan.webp'
+      desc: 'Our original roll with a chocolate chip cookie dough filling, topped with mini chocolate chip cookies.',
+      ingredients: 'Everything in the original, plus chocolate chips and chocolate chip cookies',
+      allergens: 'Wheat, milk, eggs, soy',
+      img: 'images/cookie-dough.webp'
     },
     {
       id: 'biscoff',
