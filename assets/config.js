@@ -23,7 +23,7 @@ window.BAKERY = {
   // off and the site points visitors to the pop up instead.
   // Set enabled to false to go back to normal Saturday deliveries.
   popUp: {
-    enabled: true,
+    enabled: false,
     place: 'Eco Chic',
     date: 'Friday, November 27',
     time: '10 AM'
@@ -53,14 +53,14 @@ window.BAKERY = {
       img: 'images/maple-pecan.webp'
     },
     {
-      id: 'blueberry',
-      name: 'Blueberry',
+      id: 'biscoff',
+      name: 'Biscoff',
       price: 4,
       gourmet: true,
-      desc: 'Our original roll swirled with a sweet blueberry filling and blueberry cream cheese icing.',
-      ingredients: 'Everything in the original, plus blueberries and cornstarch',
-      allergens: 'Wheat, milk, eggs',
-      img: 'images/blueberry.webp'
+      desc: 'Our original roll with Biscoff cookie butter, topped with crushed Biscoff cookies.',
+      ingredients: 'Everything in the original, plus Biscoff cookies and Biscoff cookie butter',
+      allergens: 'Wheat, milk, eggs, soy',
+      img: 'images/biscoff-2.webp'
     }
   ],
 
@@ -219,7 +219,16 @@ window.BAKERY = {
       allergens: 'Wheat, milk, eggs',
       img: 'images/funfetti.png'
     },
-    { name: 'Blueberry', img: 'images/blueberry.webp' },
+    {
+      id: 'blueberry',
+      name: 'Blueberry',
+      price: 4,
+      gourmet: true,
+      desc: 'Our original roll swirled with a sweet blueberry filling and blueberry cream cheese icing.',
+      ingredients: 'Everything in the original, plus blueberries and cornstarch',
+      allergens: 'Wheat, milk, eggs',
+      img: 'images/blueberry.webp'
+    },
     { name: 'Tres Leches', img: 'images/tres-leches.webp' }
   ]
 };
