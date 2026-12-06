@@ -39,6 +39,8 @@ window.BAKERY = {
   // Special order requests (request.html): minimum rolls of each flavor.
   // Customers can pick from this week's flavors and all saved flavors.
   specialOrderMin: 6,
+  // Saved flavors to leave OFF the special order list.
+  specialOrderHide: ['Strawberry Rhubarb'],
 
   // This week's flavors. The first one should stay the Original.
   // price: every roll is $4. (If you change prices, priceFor_ in

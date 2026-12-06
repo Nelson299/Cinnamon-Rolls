@@ -209,6 +209,7 @@
   function initRequest() {
     var MIN = B.specialOrderMin || 6;
     var seen = {};
+    (B.specialOrderHide || []).forEach(function (name) { seen[name.toLowerCase()] = true; });
     var choices = B.flavors.concat(B.flavorLibrary || [], B.pastAndFuture || []).filter(function (f) {
       var key = f.name.toLowerCase();
       if (seen[key]) return false;
