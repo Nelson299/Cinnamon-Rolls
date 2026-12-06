@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Special order request · Bakes by El</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4C9.4 4 4 9.4 4 16s5.4 12 12 12 9-4 9-8-3.6-7-7-7-6 2.5-6 5.5 2 4.5 4 4.5' fill='none' stroke='%23C2376A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css?v=202612060944">
+</head>
+<body data-page="request">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4C9.4 4 4 9.4 4 16s5.4 12 12 12 9-4 9-8-3.6-7-7-7-6 2.5-6 5.5 2 4.5 4 4.5" stroke="#C2376A" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Bakes by El
+    </a>
+    <a href="index.html" style="font-size:15px;font-weight:700;color:#3B2A3F">← Back to home</a>
+  </div>
+</header>
+
+<main>
+  <div id="request-open">
+    <section class="page-head">
+      <div class="wrap">
+        <div>
+          <h1>Special order request</h1>
+          <p>Need cinnamon rolls for a party, brunch or event? Tell me what you'd like and I'll get back to you.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap order-layout">
+      <div class="order-main">
+        <div class="request-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7A1F44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+          <span>This is a <b>request, not a confirmed order</b>. I'll check that I have time to bake it and text or email you back. Nothing is due until I confirm.</span>
+        </div>
+
+        <section class="card" aria-labelledby="rq1">
+          <div class="card-title"><span class="n">1</span><h2 id="rq1">Pick flavors</h2></div>
+          <p class="muted" style="margin:0">Minimum <b><span class="rq-min">6</span> rolls of each flavor</b> you choose. Every roll is <b>$<span class="rq-price">4</span></b>.</p>
+          <div id="rq-menu"></div>
+          <div class="field">
+            <label for="rq-other">Want a flavor that's not listed? <span>(optional)</span></label>
+            <input id="rq-other" name="other" placeholder="e.g. 12 Pumpkin">
+          </div>
+        </section>
+
+        <form id="request-form" class="card blue" aria-labelledby="rq2" novalidate>
+          <div class="card-title"><span class="n">2</span><h2 id="rq2">When and where</h2></div>
+          <div class="row-2">
+            <div class="field"><label for="rq-date">Date you need them</label><input id="rq-date" name="date" type="date" required></div>
+            <div class="field"><label for="rq-time">Time <span>(optional)</span></label><input id="rq-time" name="time" placeholder="e.g. 9 AM"></div>
+          </div>
+          <div class="field"><label for="rq-event">What's the occasion? <span>(optional)</span></label><input id="rq-event" name="event" placeholder="Birthday brunch, office party, etc."></div>
+          <div class="field"><label for="rq-address">Delivery address</label><input id="rq-address" name="address" required autocomplete="street-address" placeholder="Within 20 miles of West Fargo"></div>
+
+          <div class="card-title" style="margin-top:8px"><span class="n">3</span><h2>Your info</h2></div>
+          <div class="field"><label for="rq-name">Full name</label><input id="rq-name" name="name" required autocomplete="name"></div>
+          <div class="row-2">
+            <div class="field"><label for="rq-phone">Phone</label><input id="rq-phone" name="phone" type="tel" required autocomplete="tel"></div>
+            <div class="field"><label for="rq-email">Email</label><input id="rq-email" name="email" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="rq-notes">Anything else? <span>(optional)</span></label><textarea id="rq-notes" name="notes" rows="3" placeholder="Allergies, pickup instead of delivery, questions..."></textarea></div>
+        </form>
+      </div>
+
+      <aside class="card summary" aria-labelledby="rq-sum">
+        <div class="card-title"><span class="n">4</span><h2 id="rq-sum">Your request</h2></div>
+        <div id="rq-lines" class="summary-lines"></div>
+        <div class="summary-total"><span>Estimate <small id="rq-count">(0 rolls)</small></span><strong id="rq-total">$0.00</strong></div>
+        <div class="pay-bar">
+          <button type="button" id="rq-send" class="btn btn-cash" disabled>Send request</button>
+          <p id="rq-error" class="error-msg" role="alert"></p>
+          <p class="fine">Not guaranteed. I'll reach out to confirm before anything is final.</p>
+        </div>
+        <p class="fine" style="text-align:left">This product is made in a home kitchen that is not inspected by the state or local health department. Bakes by El products are not certified, labeled, licensed, packaged, regulated, or inspected.</p>
+      </aside>
+    </div>
+  </div>
+
+  <section id="request-done" class="confirm hidden">
+    <div class="confirm-head">
+      <div class="check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2E7A56" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h1>Thanks, <span id="rq-done-name">friend</span>! <span class="accent-em">Your request is in.</span></h1>
+      <p>I'll check my schedule and get back to you soon. This isn't confirmed until you hear from me.</p>
+      <p>Questions? Text Elli at (701) 306-9643.</p>
+      <a class="btn btn-primary" href="index.html">Back to the homepage</a>
+    </div>
+  </section>
+</main>
+
+<script src="assets/config.js?v=202612060944"></script>
+<script src="assets/site.js?v=202612060944"></script>
+</body>
+</html>

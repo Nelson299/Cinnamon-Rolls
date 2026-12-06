@@ -167,9 +167,160 @@
       '<button type="button" class="btn btn-primary" data-close>Got it</button>';
   }
 
+  // ---------- Away week (out of town) ----------
+  function awayOn() { return !popUpOn() && !!(B.away && B.away.enabled); }
+
+  function awayBanner() {
+    var bar = document.createElement('a');
+    bar.className = 'popup-banner';
+    bar.href = 'request.html';
+    bar.innerHTML = '<b>No weekly orders this week.</b> I\'m out of town. Need rolls for an event? Request a special order →';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  function awayHome() {
+    $('.hero-text').innerHTML =
+      '<span class="pill pill-closed">No orders this week</span>' +
+      '<h1>I\'m out of town <em>this week.</em></h1>' +
+      '<p>Weekly orders are paused while I\'m away. Planning a party, brunch or event? Send me a special order request and I\'ll let you know if I can make it work.</p>' +
+      '<div class="hero-buttons"><a class="btn btn-primary" href="request.html">Request a special order</a>' +
+      '<a class="btn btn-outline" href="#flavors">See flavors</a></div>';
+
+    var head = $('.site-header .btn');
+    head.textContent = 'Special orders';
+    head.setAttribute('href', 'request.html');
+    var how = $('#how'); if (how) how.remove();
+    var howLink = $('.nav a[href="#how"]'); if (howLink) howLink.remove();
+    $('#flavors .section-head h2').textContent = 'Recent flavors';
+
+    $('.faq').insertAdjacentHTML('afterbegin',
+      '<div class="faq-item"><h3>Can I order this week?</h3><p>Not for weekly delivery, since I\'m out of town. You can <a href="request.html">send a special order request</a> for an event (minimum ' +
+      B.specialOrderMin + ' of each flavor) and I\'ll get back to you if I have time to make it.</p></div>');
+
+    // Announcement popup replaces the email sign-up popup.
+    $('#signup-modal .modal-body').innerHTML =
+      '<h2 id="popup-title">No orders <span class="accent-em">this week</span></h2>' +
+      '<p>I\'m out of town, so weekly orders are paused. Need rolls for an event? Send me a special order request.</p>' +
+      '<a class="btn btn-primary" href="request.html">Request a special order</a>' +
+      '<button type="button" class="link-btn" data-close>Maybe later</button>';
+  }
+
+  // ---------- Special order request page ----------
+  function initRequest() {
+    var MIN = B.specialOrderMin || 6;
+    var seen = {};
+    var choices = B.flavors.concat(B.flavorLibrary || [], B.pastAndFuture || []).filter(function (f) {
+      var key = f.name.toLowerCase();
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    }).map(function (f, i) {
+      return { key: 'f' + i, name: f.name, img: f.img, desc: f.desc || '', price: 4 };
+    });
+    document.querySelectorAll('.rq-min').forEach(function (el) { el.textContent = MIN; });
+
+    var qty = {};
+    $('#rq-menu').innerHTML = choices.map(function (f) {
+      qty[f.key] = 0;
+      return '<div class="menu-item">' +
+        (f.img ? '<img src="' + esc(f.img) + '" alt="" loading="lazy">' : '<div class="photo-soon small" aria-hidden="true"></div>') +
+        '<div class="menu-info"><strong>' + esc(f.name) + '</strong>' +
+        (f.desc ? '<span>' + esc(f.desc) + '</span>' : '') +
+        '<span class="rq-hint" data-hint="' + f.key + '">First tap adds ' + MIN + '</span></div>' +
+        '<div class="stepper" data-key="' + f.key + '">' +
+        '<button type="button" data-step="-1" aria-label="Fewer ' + esc(f.name) + '">−</button>' +
+        '<output aria-live="polite" aria-label="' + esc(f.name) + ' quantity">0</output>' +
+        '<button type="button" class="plus" data-step="1" aria-label="More ' + esc(f.name) + '">+</button>' +
+        '</div></div>';
+    }).join('');
+
+    function picked() {
+      return choices.filter(function (f) { return qty[f.key] > 0; })
+        .map(function (f) { return { name: f.name, qty: qty[f.key], price: f.price }; });
+    }
+    function render() {
+      var items = picked(), count = 0, total = 0;
+      items.forEach(function (i) { count += i.qty; total += i.qty * i.price; });
+      $('#rq-lines').innerHTML = items.length
+        ? items.map(function (i) {
+            return '<div class="summary-line"><span>' + i.qty + ' × ' + esc(i.name) + '</span><span>' + money(i.qty * i.price) + '</span></div>';
+          }).join('')
+        : '<p class="muted">Pick at least one flavor (' + MIN + ' or more).</p>';
+      $('#rq-count').textContent = '(' + count + (count === 1 ? ' roll)' : ' rolls)');
+      $('#rq-total').textContent = money(total);
+      $('#rq-send').disabled = items.length === 0 && !$('#rq-other').value.trim();
+    }
+
+    // Quantities jump straight to the minimum and back to zero.
+    $('#rq-menu').addEventListener('click', function (e) {
+      var btn = e.target.closest('button[data-step]');
+      if (!btn) return;
+      var box = btn.parentNode, key = box.getAttribute('data-key'), q = qty[key];
+      q = Number(btn.getAttribute('data-step')) > 0 ? (q === 0 ? MIN : Math.min(q + 1, 999)) : (q <= MIN ? 0 : q - 1);
+      qty[key] = q;
+      box.querySelector('output').textContent = q;
+      var hint = $('[data-hint="' + key + '"]');
+      if (hint) hint.textContent = q ? 'Minimum ' + MIN : 'First tap adds ' + MIN;
+      render();
+    });
+    $('#rq-other').addEventListener('input', render);
+
+    var form = $('#request-form');
+    var tomorrow = new Date(Date.now() + 86400000);
+    form.elements.date.min = tomorrow.toISOString().slice(0, 10);
+    var saved = store('bbe-customer');
+    if (saved) {
+      if (saved.name) form.elements.name.value = saved.name;
+      if (saved.phone) form.elements.phone.value = saved.phone;
+      if (saved.email) form.elements.email.value = saved.email;
+      if (saved.street) form.elements.address.value = [saved.street, saved.apt, saved.city, saved.zip].filter(Boolean).join(', ');
+    }
+    render();
+
+    $('#rq-send').addEventListener('click', function () {
+      var err = $('#rq-error'), btn = $('#rq-send');
+      err.textContent = '';
+      var items = picked(), other = $('#rq-other').value.trim();
+      if (!items.length && !other) { err.textContent = 'Pick at least one flavor.'; return; }
+      if (!form.reportValidity()) { err.textContent = 'Please fill in the date, address and your info.'; return; }
+      var data = new FormData(form);
+      var request = {
+        type: 'request',
+        name: data.get('name').trim(),
+        phone: data.get('phone').trim(),
+        email: data.get('email').trim(),
+        date: data.get('date'),
+        time: data.get('time').trim(),
+        event: data.get('event').trim(),
+        address: data.get('address').trim(),
+        notes: data.get('notes').trim(),
+        other: other,
+        items: items
+      };
+      if (!B.ordersEndpoint) { err.textContent = 'Requests aren\'t set up yet. Please text (701) 306-9643.'; return; }
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      fetch(B.ordersEndpoint, { method: 'POST', body: JSON.stringify(request) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (!res || !res.ok) throw new Error((res && res.error) || 'not saved');
+          $('#request-open').classList.add('hidden');
+          $('#rq-done-name').textContent = request.name.split(' ')[0];
+          $('#request-done').classList.remove('hidden');
+          window.scrollTo(0, 0);
+        })
+        .catch(function () {
+          btn.disabled = false;
+          btn.textContent = 'Send request';
+          err.textContent = 'Sorry, that didn\'t go through. Please try again, or text Elli at (701) 306-9643.';
+        });
+    });
+  }
+
   // ---------- Homepage ----------
   function initHome(w) {
     if (popUpOn()) popUpHome();
+    if (awayOn()) awayHome();
     var list = $('#flavor-list');
     list.innerHTML = B.flavors.map(function (f) {
       return '<article class="flavor' + (f.gourmet ? ' gourmet' : '') + '">' +
@@ -198,8 +349,9 @@
 
     // First-visit popup
     var modal = $('#signup-modal');
-    var seenKey = popUpOn() ? 'bbe-popup-note-seen' : 'bbe-popup-seen';
-    if (!store(seenKey) && (popUpOn() || !store('bbe-subscribed'))) {
+    var notice = popUpOn() || awayOn();
+    var seenKey = popUpOn() ? 'bbe-popup-note-seen' : awayOn() ? 'bbe-away-note-seen' : 'bbe-popup-seen';
+    if (!store(seenKey) && (notice || !store('bbe-subscribed'))) {
       setTimeout(function () {
         modal.classList.remove('hidden');
         var email = $('#popup-email');
@@ -216,11 +368,23 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
     });
-    if (!popUpOn()) wireSignup($('#popup-form'), function () { setTimeout(closeModal, 1400); });
+    if (!notice) wireSignup($('#popup-form'), function () { setTimeout(closeModal, 1400); });
   }
 
   // ---------- Order page ----------
   function initOrder(w) {
+    if (awayOn()) {
+      $('#order-open').classList.add('hidden');
+      var awayBox = $('#order-closed');
+      awayBox.classList.remove('hidden');
+      awayBox.innerHTML =
+        '<span class="pill pill-closed">No orders this week</span>' +
+        '<h1>I\'m out of town this week. <span class="accent-em">Weekly orders are paused.</span></h1>' +
+        '<p>Need cinnamon rolls for an event? Send me a special order request (minimum ' + B.specialOrderMin +
+        ' of each flavor) and I\'ll let you know if I have time to make it.</p>' +
+        '<div><a class="btn btn-primary" href="request.html">Request a special order</a></div>';
+      return;
+    }
     if (popUpOn()) {
       var p = B.popUp;
       $('#order-open').classList.add('hidden');
@@ -425,10 +589,13 @@
   // ---------- Boot ----------
   var w = orderWindow();
   paintStatus(w);
-  if (popUpOn() && document.body.getAttribute('data-page') !== 'confirmation') popUpBanner();
+  var pageName = document.body.getAttribute('data-page');
+  if (popUpOn() && pageName !== 'confirmation') popUpBanner();
+  if (awayOn() && pageName !== 'confirmation' && pageName !== 'request') awayBanner();
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
   var page = document.body.getAttribute('data-page');
   if (page === 'home') initHome(w);
   if (page === 'order') initOrder(w);
   if (page === 'confirmation') initConfirmation();
+  if (page === 'request') initRequest();
 })();

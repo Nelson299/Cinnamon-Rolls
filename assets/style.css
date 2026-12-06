@@ -218,6 +218,8 @@ button, input, textarea { font-family: inherit; font-size: inherit; }
 .welcome-back .link-btn { color: var(--green-dark); text-decoration: underline; padding: 0 0 0 6px; font-size: 14px; }
 .remember { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; }
 .remember input { width: 20px; height: 20px; accent-color: var(--accent); flex-shrink: 0; }
+.request-note { display: flex; align-items: flex-start; gap: 12px; background: var(--pink-soft); border: 1px solid var(--pink-line); border-radius: 16px; padding: 16px 18px; font-size: 15px; font-weight: 600; line-height: 1.5; color: #7A1F44; }
+.rq-hint { font-size: 12px; font-weight: 700; color: var(--accent-dark); }
 .pay-choice { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .pay-choice legend { font-size: 15px; font-weight: 700; margin-bottom: 10px; padding: 0; }
 .pay-option { display: flex; align-items: flex-start; gap: 12px; border: 1.5px solid var(--dash); border-radius: 14px; padding: 14px 16px; cursor: pointer; background: var(--bg); }

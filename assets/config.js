@@ -29,6 +29,17 @@ window.BAKERY = {
     time: '10 AM'
   },
 
+  // Away week (out of town). While enabled, weekly ordering is switched off
+  // and customers are pointed to the special order request form instead.
+  // Set enabled to false to go back to normal Saturday deliveries.
+  away: {
+    enabled: true
+  },
+
+  // Special order requests (request.html): minimum rolls of each flavor.
+  // Customers can pick from this week's flavors and all saved flavors.
+  specialOrderMin: 6,
+
   // This week's flavors. The first one should stay the Original.
   // price: every roll is $4. (If you change prices, priceFor_ in
   // apps-script/Code.gs has to match, then redeploy the script.)
