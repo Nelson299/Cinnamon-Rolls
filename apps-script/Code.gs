@@ -8,7 +8,7 @@
 
 var SITE_URL = 'https://nelson299.github.io/Cinnamon-Rolls/';
 var BAKERY = 'Bakes by El';
-var SCRIPT_VERSION = 'v6-requests'; // shown at the web app URL so you can check which version is live
+var SCRIPT_VERSION = 'v7-scones'; // shown at the web app URL so you can check which version is live
 var VENMO = 'ellinelson1';
 var TEXT_NUMBER = '(701) 306-9643';
 var TZ = 'America/Chicago';
@@ -17,7 +17,7 @@ var TZ = 'America/Chicago';
 var POP_UP = null;
 // Away week: the Sunday email says there are no orders this week and points to
 // the special order request form. Set to false for a normal week.
-var AWAY = true;
+var AWAY = false;
 var SPECIAL_ORDER_MIN = 6; // rolls of each flavor on a special order request
 var CLOSE_DAY = 4;  // 0 = Sunday ... 4 = Thursday
 var CLOSE_HOUR = 20; // 8 PM
@@ -160,7 +160,7 @@ function order_(d) {
   // Email the customer
   MailApp.sendEmail({
     to: d.email,
-    subject: 'Your cinnamon rolls are ordered!',
+    subject: 'Your ' + BAKERY + ' order is in!',
     htmlBody: confirmationEmail_(d, lines, total, count, address, note, cash),
     name: BAKERY
   });
@@ -204,7 +204,7 @@ function confirmationEmail_(d, lines, total, count, address, note, cash) {
       : 'Not home? We\'ll leave them on your front step.') + '</div>' +
     '</div>' +
     '<table style="width:100%;border-collapse:collapse;font-size:15px">' + rows +
-    '<tr><td style="border-top:1px dashed #E3D3E6;padding-top:10px;font-weight:bold">Total (' + count + (count === 1 ? ' roll' : ' rolls') + ')</td>' +
+    '<tr><td style="border-top:1px dashed #E3D3E6;padding-top:10px;font-weight:bold">Total (' + (d.countLabel ? esc_(String(d.countLabel).slice(0, 80)) : count + (count === 1 ? ' roll' : ' rolls')) + ')</td>' +
     '<td style="border-top:1px dashed #E3D3E6;padding-top:10px;text-align:right;font-weight:bold;font-size:20px">$' + total.toFixed(2) + '</td></tr></table>' +
     '<div style="background:#FCE4EC;border-radius:14px;padding:16px 18px;margin-top:18px">' +
     '<div style="font-size:12px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;color:#7A1F44">Payment</div>' +

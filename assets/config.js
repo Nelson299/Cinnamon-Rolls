@@ -33,7 +33,7 @@ window.BAKERY = {
   // and customers are pointed to the special order request form instead.
   // Set enabled to false to go back to normal Saturday deliveries.
   away: {
-    enabled: true
+    enabled: false
   },
 
   // Special order requests (request.html): minimum rolls of each flavor.
@@ -42,10 +42,50 @@ window.BAKERY = {
   // Saved flavors to leave OFF the special order list.
   specialOrderHide: ['Strawberry Rhubarb'],
 
-  // This week's flavors. The first one should stay the Original.
-  // price: every roll is $4. (If you change prices, priceFor_ in
+  // This week's menu.
+  // price: every item is $4. (If you change prices, priceFor_ in
   // apps-script/Code.gs has to match, then redeploy the script.)
+  // Items sold in packs (like scones) add: unit (shown after the price),
+  // cartName (shown in the cart/sheet), countNoun (for totals), label, badge.
   flavors: [
+    {
+      id: 'biscoff',
+      name: 'Biscoff',
+      price: 4,
+      gourmet: true,
+      desc: 'Our original roll with Biscoff cookie butter, topped with crushed Biscoff cookies.',
+      ingredients: 'Everything in the original, plus Biscoff cookies and Biscoff cookie butter',
+      allergens: 'Wheat, milk, eggs, soy',
+      img: 'images/biscoff-2.webp'
+    },
+    {
+      id: 'blueberry-scones',
+      name: 'Blueberry Scones',
+      price: 4,                       // per pack of 2
+      gourmet: false,
+      label: 'New this week',
+      badge: 'Scones',
+      unit: 'for 2 scones',
+      cartName: 'Blueberry Scones (pack of 2)',
+      countNoun: ['pack of scones', 'packs of scones'],
+      desc: 'Buttery, tender scones packed with blueberries. Sold in pairs: 2 for $4.',
+      ingredients: 'Flour, butter, sugar, baking powder, salt, heavy cream, eggs, blueberries, vanilla',
+      allergens: 'Wheat, milk, eggs',
+      img: 'images/blueberry-scones.webp'
+    }
+  ],
+
+  // "Past & future flavors" section on the homepage.
+  pastAndFuture: [
+    { name: 'Salted Caramel Pumpkin', img: 'images/salted-caramel-pumpkin.webp' },
+    { name: 'Funfetti', img: 'images/funfetti.png' },
+    { name: 'Tres Leches', img: 'images/tres-leches.webp' }
+  ],
+
+  // Saved flavors for later weeks. Not shown on the site.
+  // To bring one back, copy it into `flavors` (or `pastAndFuture`) above.
+  // Photos for all of these are kept in the images/ folder.
+  flavorLibrary: [
     {
       id: 'original',
       name: 'Original Cinnamon Roll',
@@ -66,29 +106,6 @@ window.BAKERY = {
       allergens: 'Wheat, milk, eggs, soy',
       img: 'images/cookie-dough.webp'
     },
-    {
-      id: 'biscoff',
-      name: 'Biscoff',
-      price: 4,
-      gourmet: true,
-      desc: 'Our original roll with Biscoff cookie butter, topped with crushed Biscoff cookies.',
-      ingredients: 'Everything in the original, plus Biscoff cookies and Biscoff cookie butter',
-      allergens: 'Wheat, milk, eggs, soy',
-      img: 'images/biscoff-2.webp'
-    }
-  ],
-
-  // "Past & future flavors" section on the homepage.
-  pastAndFuture: [
-    { name: 'Salted Caramel Pumpkin', img: 'images/salted-caramel-pumpkin.webp' },
-    { name: 'Funfetti', img: 'images/funfetti.png' },
-    { name: 'Tres Leches', img: 'images/tres-leches.webp' }
-  ],
-
-  // Saved flavors for later weeks. Not shown on the site.
-  // To bring one back, copy it into `flavors` (or `pastAndFuture`) above.
-  // Photos for all of these are kept in the images/ folder.
-  flavorLibrary: [
     {
       id: 'banana-bread',
       name: 'Banana Bread',

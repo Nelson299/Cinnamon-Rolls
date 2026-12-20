@@ -318,25 +318,40 @@
     });
   }
 
+  // Small label above an item's name: its own label, else Gourmet/Original.
+  function itemLabel(f, gourmetText) {
+    if (f.label) return f.label;
+    if (f.gourmet) return gourmetText;
+    return f.id === 'original' ? 'The original' : 'This week';
+  }
+
   // ---------- Homepage ----------
   function initHome(w) {
     if (popUpOn()) popUpHome();
     if (awayOn()) awayHome();
     var list = $('#flavor-list');
     list.innerHTML = B.flavors.map(function (f) {
-      return '<article class="flavor' + (f.gourmet ? ' gourmet' : '') + '">' +
-        (f.gourmet ? '<span class="badge">Gourmet</span>' : '') +
+      var badge = f.badge || (f.gourmet ? 'Gourmet' : '');
+      return '<article class="flavor' + (badge ? ' gourmet' : '') + '">' +
+        (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') +
         (f.img
-          ? '<img src="' + esc(f.img) + '" alt="' + esc(f.name) + ' cinnamon rolls" loading="lazy">'
+          ? '<img src="' + esc(f.img) + '" alt="' + esc(f.name) + (f.unit ? '' : ' cinnamon rolls') + '" loading="lazy">'
           : '<div class="photo-soon">Photo coming soon</div>') +
-        '<span class="eyebrow">' + (f.gourmet ? 'This week only' : 'The original') + '</span>' +
+        '<span class="eyebrow">' + esc(itemLabel(f, 'This week only')) + '</span>' +
         '<h3>' + esc(f.name) + '</h3>' +
         '<p>' + esc(f.desc) + '</p>' +
         '<div class="flavor-details"><span><b>Ingredients:</b> ' + esc(f.ingredients) + '</span>' +
         '<span><b>Contains:</b> ' + esc(f.allergens) + '</span></div>' +
-        '<span class="price">$' + f.price + ' <small>per roll</small></span>' +
+        '<span class="price">$' + f.price + ' <small>' + esc(f.unit || 'per roll') + '</small></span>' +
         '</article>';
     }).join('');
+    var priceNote = $('#flavors .section-head span');
+    if (priceNote) {
+      var packs = B.flavors.filter(function (f) { return f.unit; });
+      priceNote.textContent = packs.length
+        ? 'Rolls $4 each · ' + packs.map(function (f) { return f.name + ' $' + f.price + ' ' + f.unit; }).join(' · ')
+        : 'Every roll $4';
+    }
 
     $('#gallery').innerHTML = B.pastAndFuture.map(function (f) {
       return '<div class="gallery-card">' +
@@ -423,9 +438,9 @@
       qty[f.id] = 0;
       return '<div class="menu-item">' +
         (f.img ? '<img src="' + esc(f.img) + '" alt="">' : '<div class="photo-soon small" aria-hidden="true"></div>') +
-        '<div class="menu-info"><span class="eyebrow' + (f.gourmet ? ' g' : '') + '">' + (f.gourmet ? 'Gourmet' : 'The original') + '</span>' +
+        '<div class="menu-info"><span class="eyebrow' + (f.gourmet || f.badge ? ' g' : '') + '">' + esc(f.badge || itemLabel(f, 'Gourmet')) + '</span>' +
         '<strong>' + esc(f.name) + '</strong><span>' + esc(f.desc) + '</span>' +
-        '<span class="each">$' + f.price + ' each</span></div>' +
+        '<span class="each">$' + f.price + ' ' + esc(f.unit || 'each') + '</span></div>' +
         '<div class="stepper" data-id="' + f.id + '">' +
         '<button type="button" data-step="-1" aria-label="Remove one ' + esc(f.name) + '">−</button>' +
         '<output aria-live="polite" aria-label="' + esc(f.name) + ' quantity">0</output>' +
@@ -434,15 +449,22 @@
     }).join('');
 
     function totals() {
-      var total = 0, count = 0, items = [];
+      var total = 0, count = 0, items = [], groups = {};
       B.flavors.forEach(function (f) {
         var q = qty[f.id];
         if (q > 0) {
           total += q * f.price; count += q;
-          items.push({ id: f.id, name: f.name, qty: q, price: f.price });
+          items.push({ id: f.id, name: f.cartName || f.name, qty: q, price: f.price });
+          var noun = f.countNoun || ['roll', 'rolls'];
+          var g = groups[noun[1]] || (groups[noun[1]] = { n: 0, noun: noun });
+          g.n += q;
         }
       });
-      return { total: total, count: count, items: items };
+      var parts = Object.keys(groups).map(function (k) {
+        var g = groups[k];
+        return g.n + ' ' + (g.n === 1 ? g.noun[0] : g.noun[1]);
+      });
+      return { total: total, count: count, items: items, countLabel: parts.length ? parts.join(', ') : '0 rolls' };
     }
 
     function render() {
@@ -451,8 +473,8 @@
         ? t.items.map(function (i) {
             return '<div class="summary-line"><span>' + i.qty + ' × ' + esc(i.name) + '</span><span>' + money(i.qty * i.price) + '</span></div>';
           }).join('')
-        : '<p class="muted">Add some rolls to get started.</p>';
-      $('#count').textContent = '(' + t.count + (t.count === 1 ? ' roll)' : ' rolls)');
+        : '<p class="muted">Add something to get started.</p>';
+      $('#count').textContent = '(' + t.countLabel + ')';
       $('#total').textContent = money(t.total);
       var method = payment();
       var cash = method === 'cash';
@@ -534,6 +556,7 @@
         notes: data.get('notes').trim(),
         items: t.items,
         count: t.count,
+        countLabel: t.countLabel,
         total: t.total,
         deliveryDate: w.deliveryDate,
         venmoNote: w.venmoNote,
@@ -577,7 +600,7 @@
     $('#c-lines').innerHTML = o.items.map(function (i) {
       return '<div class="summary-line"><span>' + i.qty + ' × ' + esc(i.name) + '</span><span>' + money(i.qty * i.price) + '</span></div>';
     }).join('');
-    $('#c-count').textContent = '(' + o.count + (o.count === 1 ? ' roll)' : ' rolls)');
+    $('#c-count').textContent = '(' + (o.countLabel || o.count + (o.count === 1 ? ' roll' : ' rolls')) + ')';
     if (o.payment === 'cash') {
       $('#c-pay-venmo').classList.add('hidden');
       $('#c-pay-cash').classList.remove('hidden');
