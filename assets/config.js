@@ -81,7 +81,7 @@ window.BAKERY = {
       desc: 'Rich chocolate scones with chocolate chips and a chocolate drizzle. Sold in pairs: 2 for $4.',
       ingredients: 'Flour, cocoa powder, butter, sugar, baking powder, salt, heavy cream, eggs, chocolate chips, chocolate, powdered sugar, vanilla',
       allergens: 'Wheat, milk, eggs, soy',
-      img: '' // photo coming soon
+      img: 'images/triple-chocolate-scones.png'
     }
   ],
 
