@@ -49,6 +49,16 @@ window.BAKERY = {
   // cartName (shown in the cart/sheet), countNoun (for totals), label, badge.
   flavors: [
     {
+      id: 'original',
+      name: 'Original Cinnamon Roll',
+      price: 4,
+      gourmet: false,
+      desc: 'Soft dough, brown-sugar cinnamon filling, cream cheese icing.',
+      ingredients: 'Flour, butter, brown sugar, cinnamon, milk, eggs, powdered sugar, cream cheese, yeast, sugar, vanilla',
+      allergens: 'Wheat, milk, eggs',
+      img: 'images/original.webp'
+    },
+    {
       id: 'cranberry-orange',
       name: 'Cranberry Orange Sweet Rolls',
       price: 4,
