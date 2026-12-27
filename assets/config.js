@@ -49,16 +49,6 @@ window.BAKERY = {
   // cartName (shown in the cart/sheet), countNoun (for totals), label, badge.
   flavors: [
     {
-      id: 'biscoff',
-      name: 'Biscoff',
-      price: 4,
-      gourmet: true,
-      desc: 'Our original roll with Biscoff cookie butter, topped with crushed Biscoff cookies.',
-      ingredients: 'Everything in the original, plus Biscoff cookies and Biscoff cookie butter',
-      allergens: 'Wheat, milk, eggs, soy',
-      img: 'images/biscoff-2.webp'
-    },
-    {
       id: 'cranberry-orange',
       name: 'Cranberry Orange Sweet Rolls',
       price: 4,
@@ -69,19 +59,19 @@ window.BAKERY = {
       img: 'images/cranberry-orange.webp'
     },
     {
-      id: 'blueberry-scones',
-      name: 'Blueberry Scones',
+      id: 'triple-chocolate-scones',
+      name: 'Triple Chocolate Scones',
       price: 4,                       // per pack of 2
       gourmet: false,
       label: 'New this week',
       badge: 'Scones',
       unit: 'for 2 scones',
-      cartName: 'Blueberry Scones (pack of 2)',
+      cartName: 'Triple Chocolate Scones (pack of 2)',
       countNoun: ['pack of scones', 'packs of scones'],
-      desc: 'Buttery, tender scones packed with blueberries. Sold in pairs: 2 for $4.',
-      ingredients: 'Flour, butter, sugar, baking powder, salt, heavy cream, eggs, blueberries, vanilla',
-      allergens: 'Wheat, milk, eggs',
-      img: 'images/blueberry-scones.webp'
+      desc: 'Rich chocolate scones with chocolate chips and a chocolate drizzle. Sold in pairs: 2 for $4.',
+      ingredients: 'Flour, cocoa powder, butter, sugar, baking powder, salt, heavy cream, eggs, chocolate chips, chocolate, powdered sugar, vanilla',
+      allergens: 'Wheat, milk, eggs, soy',
+      img: '' // photo coming soon
     }
   ],
 
@@ -96,6 +86,20 @@ window.BAKERY = {
   // To bring one back, copy it into `flavors` (or `pastAndFuture`) above.
   // Photos for all of these are kept in the images/ folder.
   flavorLibrary: [
+    {
+      id: 'blueberry-scones',
+      name: 'Blueberry Scones',
+      price: 4,                       // per pack of 2
+      gourmet: false,
+      badge: 'Scones',
+      unit: 'for 2 scones',
+      cartName: 'Blueberry Scones (pack of 2)',
+      countNoun: ['pack of scones', 'packs of scones'],
+      desc: 'Buttery, tender scones packed with blueberries. Sold in pairs: 2 for $4.',
+      ingredients: 'Flour, butter, sugar, baking powder, salt, heavy cream, eggs, blueberries, vanilla',
+      allergens: 'Wheat, milk, eggs',
+      img: 'images/blueberry-scones.webp'
+    },
     {
       id: 'original',
       name: 'Original Cinnamon Roll',

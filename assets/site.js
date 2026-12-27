@@ -216,7 +216,7 @@
       seen[key] = true;
       return true;
     }).map(function (f, i) {
-      return { key: 'f' + i, name: f.name, img: f.img, desc: f.desc || '', price: 4 };
+      return { key: 'f' + i, name: f.cartName || f.name, img: f.img, desc: f.desc || '', price: 4 };
     });
     document.querySelectorAll('.rq-min').forEach(function (el) { el.textContent = MIN; });
 
