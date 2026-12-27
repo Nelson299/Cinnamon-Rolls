@@ -59,6 +59,16 @@ window.BAKERY = {
       img: 'images/biscoff-2.webp'
     },
     {
+      id: 'cranberry-orange',
+      name: 'Cranberry Orange Sweet Rolls',
+      price: 4,
+      gourmet: true,
+      desc: 'Soft sweet rolls swirled with a tart cranberry orange filling, topped with cream cheese icing.',
+      ingredients: 'Flour, butter, sugar, milk, eggs, yeast, cranberries, orange juice and zest, cream cheese, powdered sugar, vanilla',
+      allergens: 'Wheat, milk, eggs',
+      img: 'images/cranberry-orange.webp'
+    },
+    {
       id: 'blueberry-scones',
       name: 'Blueberry Scones',
       price: 4,                       // per pack of 2

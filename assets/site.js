@@ -335,7 +335,7 @@
       return '<article class="flavor' + (badge ? ' gourmet' : '') + '">' +
         (badge ? '<span class="badge">' + esc(badge) + '</span>' : '') +
         (f.img
-          ? '<img src="' + esc(f.img) + '" alt="' + esc(f.name) + (f.unit ? '' : ' cinnamon rolls') + '" loading="lazy">'
+          ? '<img src="' + esc(f.img) + '" alt="' + esc(f.name) + (f.unit || /rolls?$/i.test(f.name) ? '' : ' cinnamon rolls') + '" loading="lazy">'
           : '<div class="photo-soon">Photo coming soon</div>') +
         '<span class="eyebrow">' + esc(itemLabel(f, 'This week only')) + '</span>' +
         '<h3>' + esc(f.name) + '</h3>' +
